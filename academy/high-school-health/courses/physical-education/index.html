@@ -1,35 +1,167 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Medicament High School Health Academy Physical Education — established 42-week curriculum, Grade 9–12 study guides and quizzes, reader, teacher guide, and current standards crosswalk.">
-<title>Physical Education | Medicament High School Health Academy</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Khaemenes Academy High School Physical Education — Grades 9–12 movement, fitness, leadership, and lifelong wellness pathways.">
+<meta name="theme-color" content="#243038">
+<title>Physical Education | Khaemenes Academy High School</title>
 <style>
-:root{--bg:#071523;--panel:#102b40;--ink:#f5f2e8;--muted:#b9c5cc;--gold:#d6b46d;--teal:#69d1c5;--blue:#83b8ff;--line:rgba(255,255,255,.14);--r:21px;--sans:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#1f6f6940,transparent 30rem),radial-gradient(circle at 90% 0,#355f9440,transparent 30rem),var(--bg);color:var(--ink);font:400 16px/1.7 var(--sans)}
-a{color:inherit}.wrap{width:min(calc(100% - 32px),1240px);margin:auto}.hero{padding:82px 0 58px;text-align:center}.k{color:var(--gold);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:10px 0;font:600 clamp(3rem,7vw,6.4rem)/.92 var(--serif)}.hero p{max-width:860px;margin:16px auto;color:var(--muted)}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:11px;text-decoration:none;background:#102a3d}.btn.primary{background:var(--teal);color:#06221f;border-color:var(--teal);font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:56px}.card{grid-column:span 6;display:flex;flex-direction:column;min-height:290px;padding:24px;border:1px solid var(--line);border-top:4px solid var(--accent,var(--teal));border-radius:var(--r);background:linear-gradient(145deg,#102d43,#0b2031)}.card h2,.card h3{font-family:var(--serif);font-weight:500}.card p,.card li{color:var(--muted)}.card .btn{margin-top:auto}.wide{grid-column:span 12}.small{font-size:.8rem;color:var(--muted)}
-.notice{margin:0 0 50px;padding:18px;border-left:4px solid var(--gold);border-radius:11px;background:#2a241744;color:#e8d8b1}
-footer{padding:35px 0 55px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
-@media(max-width:760px){.card,.wide{grid-column:span 12}}
+:root{
+ --charcoal:#243038;--charcoal2:#1e282e;--parchment:#f4f0e7;--cream:#fffaf0;
+ --ink:#243038;--muted:#665f55;--gold:#b48b45;--line:#c8b894;
+ --max:1100px;--r:7px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--parchment);color:var(--ink);
+ font:400 16px/1.65 "Brandon Grotesque",Nunito,"Avenir Next",Arial,sans-serif;
+}
+a{color:inherit}
+main{width:min(calc(100% - 33px),var(--max));margin:auto}
+.hero{
+ margin:0 auto;padding:66px 24px 55px;text-align:center;
+}
+.eyebrow{
+ margin:0 0 11px;color:#80662f;font:400 16px/1.4 Cinzel,Georgia,serif;
+ letter-spacing:.08em;text-transform:uppercase;
+}
+.hero h1{
+ margin:0;font:400 clamp(40px,6vw,66px)/1.08 Cinzel,Georgia,serif;color:var(--charcoal);
+}
+.hero p{
+ max-width:780px;margin:18px auto 0;color:var(--muted);font-size:18px;
+}
+.grade-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 auto 24px;
+}
+.grade-card{
+ display:flex;flex-direction:column;min-height:255px;padding:24px;
+ border:1px solid var(--line);border-radius:var(--r);background:var(--cream);
+ text-decoration:none;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.grade-card:hover,.grade-card:focus-visible{
+ transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 28px rgba(36,48,56,.08);
+ outline:none;
+}
+.grade{
+ color:#80662f;font:400 16px/1.3 Cinzel,Georgia,serif;letter-spacing:.05em;text-transform:uppercase;
+}
+.grade-card h2{
+ margin:11px 0 9px;font:400 24px/1.25 Cinzel,Georgia,serif;color:var(--charcoal);
+}
+.grade-card p{margin:0;color:var(--muted)}
+.open{
+ margin-top:auto;padding-top:20px;color:var(--charcoal);font-size:16px;
+}
+.resources{
+ margin:14px auto 33px;border:1px solid var(--gold);border-radius:var(--r);
+ background:var(--cream);overflow:hidden;
+}
+.resources summary{
+ min-height:55px;display:flex;align-items:center;justify-content:space-between;
+ padding:14px 18px;cursor:pointer;list-style:none;background:var(--charcoal);
+ color:#fff8e9;font:400 20px/1.3 Cinzel,Georgia,serif;
+}
+.resources summary::-webkit-details-marker{display:none}
+.resources summary::after{content:"+";font-size:24px}
+.resources[open] summary::after{content:"−"}
+.resource-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:18px;
+}
+.resource-grid a{
+ display:flex;align-items:center;justify-content:center;min-height:55px;padding:10px;
+ border:1px solid var(--line);border-radius:var(--r);background:#fffdf8;
+ text-align:center;text-decoration:none;
+}
+.resource-grid a:hover,.resource-grid a:focus-visible{border-color:var(--gold);outline:none}
+.safety{
+ margin:0 auto 33px;padding:14px 18px;border-left:3px solid var(--gold);background:#eee6d8;
+ border-radius:var(--r);color:#554b3d;
+}
+footer{
+ width:100%;margin-top:33px;padding:33px 16px;background:var(--charcoal);
+ color:#fff8e9;text-align:center;font:400 16px/1.6 Cinzel,Georgia,serif;
+}
+footer small{display:block;margin-top:4px;color:#eadcc5;font-family:"Brandon Grotesque",Nunito,Arial,sans-serif}
+@media(max-width:760px){
+ .grade-grid{grid-template-columns:1fr}
+ .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{padding:55px 18px 33px}
+}
+@media(max-width:460px){.resource-grid{grid-template-columns:1fr}}
 </style>
-</head><body><main class="wrap">
-<section class="hero"><p class="k">Medicament High School Health Academy · Khaemenes High Federated Pathway</p><h1>Physical Education</h1>
-<p>Medicament is the source authority for this PE program; Khaemenes High provides the academic route. The established PE source files remain in their original academy locations and are linked directly—no duplication or migration workflow is required.</p>
-<div class="actions">
-<a class="btn primary" href="../../High_School_Physical_Education_42week_index.html">Open 42-Week PE Portal</a>
-<a class="btn" href="./reader/">PLERA Reader</a>
-<a class="btn" href="../../PE_Teacher_Guide_index.html">Teacher Guide</a>
-<a class="btn" href="../health-wellness/">Health & Wellness</a>
-<a class="btn" href="../../">Health Academy</a>
-</div></section>
-<section class="grid">
-<article class="card" style="--accent:#69d1c5"><p class="k">Grade 9</p><h2>Foundations & Physical Literacy</h2><p>Grade-specific study guide and quiz center connected to the 42-week core portal.</p><a class="btn primary" href="./grade-09/">Open Grade 9</a></article>
-<article class="card" style="--accent:#83b8ff"><p class="k">Grade 10</p><h2>Training Literacy & Skill Development</h2><p>Progressive movement, fitness, safety, and self-management learning.</p><a class="btn primary" href="./grade-10/">Open Grade 10</a></article>
-<article class="card" style="--accent:#d6b46d"><p class="k">Grade 11</p><h2>Performance, Leadership & Independence</h2><p>Increasing independence, planning, leadership, reflection, and lifetime activity choice.</p><a class="btn primary" href="./grade-11/">Open Grade 11</a></article>
-<article class="card" style="--accent:#c3a0ff"><p class="k">Grade 12</p><h2>Lifelong Movement & Self-Directed Fitness</h2><p>Transition from school-based PE toward sustainable adult movement and fitness planning.</p><a class="btn primary" href="./grade-12/">Open Grade 12</a></article>
-<article class="card wide" style="--accent:#d6b46d"><h2>2024 Standards Modernization</h2><p>The original course remains preserved. <code>standards-2024.json</code> provides the current standards interpretation layer without rewriting working legacy curriculum logic.</p><a class="btn" href="./standards-2024.json">Open Standards Map</a></article>
-</section>
-<div class="notice"><strong>Accessibility and safety:</strong> activity should be adapted for disability, injury, space, equipment, weather, and medical restrictions. Learning is evaluated through participation, planning, skill growth, reflection, safety, and informed decision-making—not body shape or appearance.</div>
-<footer>Medicament High School Health Academy · Khaemenes Academy · © 2026 Jennifer Kay Pearl</footer></main>
+</head>
+<body>
+<header data-vnv-header-legacy hidden aria-hidden="true"></header>
 
+<main>
+<section class="hero" aria-labelledby="pageTitle">
+ <p class="eyebrow">Khaemenes Academy · High School · Medicament</p>
+ <h1 id="pageTitle">Physical Education</h1>
+ <p>Choose your grade level to enter a movement, fitness, safety, leadership, and lifelong wellness pathway designed to grow with the student from Grade 9 through Grade 12.</p>
+</section>
+
+<section class="grade-grid" aria-label="Physical Education grade levels">
+ <a class="grade-card" href="./grade-09/">
+  <span class="grade">Grade 9</span>
+  <h2>Foundations & Physical Literacy</h2>
+  <p>Build safe movement habits, fitness awareness, confidence, pacing, recovery, and a strong foundation for independent participation.</p>
+  <span class="open">Open Grade 9 →</span>
+ </a>
+ <a class="grade-card" href="./grade-10/">
+  <span class="grade">Grade 10</span>
+  <h2>Training Literacy & Skill Development</h2>
+  <p>Develop training knowledge, movement skill, self-management, conditioning, and increasingly purposeful fitness choices.</p>
+  <span class="open">Open Grade 10 →</span>
+ </a>
+ <a class="grade-card" href="./grade-11/">
+  <span class="grade">Grade 11</span>
+  <h2>Performance, Leadership & Independence</h2>
+  <p>Strengthen planning, leadership, reflection, performance understanding, and independent participation in lifetime activity.</p>
+  <span class="open">Open Grade 11 →</span>
+ </a>
+ <a class="grade-card" href="./grade-12/">
+  <span class="grade">Grade 12</span>
+  <h2>Lifelong Movement & Self-Directed Fitness</h2>
+  <p>Transition from school-based physical education into sustainable adult movement, wellness planning, and self-directed fitness.</p>
+  <span class="open">Open Grade 12 →</span>
+ </a>
+</section>
+
+<details class="resources">
+ <summary>Physical Education Resources</summary>
+ <div class="resource-grid">
+  <a href="../../High_School_Physical_Education_42week_index.html">42-Week PE Portal</a>
+  <a href="./reader/">PLERA Reader</a>
+  <a href="../../PE_Teacher_Guide_index.html">Teacher Guide</a>
+  <a href="./standards-2024.json">Standards Map</a>
+ </div>
+</details>
+
+<div class="safety"><strong>Accessibility & safety:</strong> activities should be adapted for disability, injury, available space, equipment, weather, and medical restrictions. Progress is based on participation, planning, skill growth, reflection, safety, and informed decision-making—not body shape or appearance.</div>
+</main>
+
+<footer>
+ Verve N Veda · Khaemenes Academy · Physical Education
+ <small>Medicament High School Health Academy · © 2026 Jennifer Kay Pearl</small>
+</footer>
+
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js" data-vnv-ticker-autopopulate></script>
+<script>VNV_TICKER.autoPopulate({label:"Physical Education Quick Links",max:12});</script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
+<script>
+VNV_HEADER.mount({
+ replaceLegacy:true,
+ title:"Physical Education",
+ subtitle:"Khaemenes Academy · High School",
+ icon:"PE",
+ home:"https://vervenveda.com/Khaemenes_High.github.io/",
+ actions:[]
+});
+</script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
-</body></html>
+</body>
+</html>
