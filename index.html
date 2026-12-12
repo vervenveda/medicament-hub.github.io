@@ -2663,6 +2663,92 @@ body main > .hero .disclaimer strong{font-weight:444!important}
   }
 }
 </style>
+<style id="medicament-med-fa02e-h-lower-accordions">
+/* Native disclosure: no JavaScript required to open or close a section. */
+@media screen{
+  body main > .med-accordion-section{
+    padding:0!important;margin:0 auto 16px!important;border:0!important;
+    background:transparent!important;color:#252B2B!important;
+    width:min(calc(100% - 44px),1240px);max-width:1240px;
+    overflow:visible;scroll-margin-top:22px;
+  }
+  body main > #programs.med-accordion-section{margin-top:33px!important}
+  body main > #academy.med-accordion-section{margin-bottom:55px!important}
+  body main .med-accordion{border:1px solid #B48B45;border-radius:7px;background:#FFFEFA;overflow:visible}
+  body main .med-accordion > summary{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    cursor:pointer;list-style:none;min-height:66px;padding:16px 22px;
+    background:#252B2B;color:#FFFEFA;border-radius:6px;
+    font:400 clamp(20px,3vw,33px)/1.35 Cinzel,Georgia,serif;
+    text-align:left;overflow-wrap:anywhere;
+  }
+  body main .med-accordion > summary > span{font:inherit!important;color:inherit}
+  body main .med-accordion > summary::-webkit-details-marker{display:none}
+  body main .med-accordion > summary::after{content:"+";flex:none;font:400 33px/1 system-ui,sans-serif;color:#FFFEFA}
+  body main .med-accordion[open] > summary{border-radius:6px 6px 0 0}
+  body main .med-accordion[open] > summary::after{content:"−"}
+  body main .med-accordion > summary:focus-visible{outline:3px solid #B48B45;outline-offset:3px}
+  body main .med-accordion-content{padding:33px 22px;background:#FFFEFA;color:#252B2B;border-radius:0 0 6px 6px}
+  body main .med-accordion-content > .wrap{width:100%;max-width:none}
+  body main .med-accordion-content .section-head{max-width:1120px;margin:0 auto 33px!important;text-align:center}
+  body main .med-accordion-content .section-head .eyebrow{color:#2E4B44!important;font:400 clamp(24px,4vw,33px)/1.3 Cinzel,Georgia,serif!important;letter-spacing:.04em;margin:0 auto 11px}
+  body main .med-accordion-content .section-head h2{color:#252B2B!important;font:400 clamp(33px,5.5vw,66px)/1.15 Cinzel,Georgia,serif!important;margin:0 auto;text-wrap:balance}
+  body main .med-accordion-content .med-accordion-descriptor{color:#252B2B;font:400 24px/1.45 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;margin:16px auto 0}
+  body main .med-accordion-content .section-head > p{color:#252B2B!important;font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;max-width:900px;margin:18px auto 0!important}
+  body main .med-accordion-content :is(.program-grid,.resource-grid,.safety-grid,.academy-grid){
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch
+  }
+  body main .med-accordion-content :is(.program,.resource,.safety,.academy){
+    display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0!important;height:100%;
+    padding:24px 22px;border:1px solid #A89A79;border-top:3px solid #2E4B44;border-radius:7px!important;
+    background:#FFFEFA!important;color:#252B2B;box-shadow:none;text-align:center
+  }
+  body main .med-accordion-content :is(.program-mark,.program-group-index){
+    display:grid;place-items:center;width:55px;height:55px;margin:0 auto;
+    background:#2E4B44!important;color:#FFFEFA!important;border:1px solid #B48B45;
+    border-radius:7px!important;font:400 24px/1 Cinzel,Georgia,serif!important
+  }
+  body main .med-accordion-content :is(.program-status,.resource small,.safety b,.academy small){
+    display:inline-block;max-width:100%;padding:7px 11px;margin:11px auto;
+    color:#2E4B44!important;background:#FFFEFA!important;border:1px solid #2E4B44;
+    border-radius:7px!important;font:400 16px/1.4 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    text-transform:none;letter-spacing:0;overflow-wrap:anywhere
+  }
+  body main .med-accordion-content .program-status.experimental{border-color:#792F3D;color:#792F3D!important}
+  body main .med-accordion-content :is(.program h4,.resource h3,.safety h3,.academy h3){
+    display:block;min-height:0;color:#252B2B!important;
+    font:400 24px/1.35 Cinzel,Georgia,serif!important;margin:11px auto 12px;text-wrap:balance
+  }
+  body main .med-accordion-content :is(.program p,.resource p,.safety p,.academy p,.program-group-head p,.program-safety-note,.result,.empty){
+    color:#252B2B!important;font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important
+  }
+  body main .med-accordion-content :is(.program p,.resource p,.safety p,.academy p){margin:0 auto 22px;flex:1 1 auto;max-width:36rem}
+  body main .med-accordion-content :is(.program a,.resource a,.academy a,#clearResources){
+    display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;
+    padding:11px 12px;background:#2E4B44!important;color:#FFFEFA!important;border:1px solid #2E4B44;
+    border-radius:7px!important;font:400 16px/1.4 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    text-decoration:none;white-space:normal;overflow-wrap:anywhere
+  }
+  body main .med-accordion-content :is(.program a,.resource a,.academy a){width:100%;margin-top:auto}
+  body main .med-accordion-content :is(.program a,.resource a,.academy a,#clearResources):is(:hover,:focus-visible){background:#252B2B!important;border-color:#B48B45}
+  body main .med-accordion-content .program-group-head h3{font:400 33px/1.3 Cinzel,Georgia,serif!important;color:#2E4B44;text-wrap:balance}
+  body main .med-accordion-content .program-group-head{width:100%;max-width:900px;align-items:start}
+  body main .med-accordion-content .program-safety-note{background:#F4EBDD;border:1px solid #A89A79;border-left:4px solid #792F3D;border-radius:7px;padding:18px}
+  body main .med-accordion-content .resource-tools{width:100%;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,240px) auto;gap:11px}
+  body main .med-accordion-content .resource-tools :is(input,select){width:100%;min-width:0;min-height:48px;border:1px solid #2E4B44;border-radius:7px;background:#FFFEFA;color:#252B2B;font-size:16px!important}
+  body main .med-accordion-content .resource-tools input::placeholder{color:#52635E;opacity:1}
+  @media(max-width:760px){
+    body main > .med-accordion-section{width:calc(100% - 24px)}
+    body main .med-accordion-content{padding:24px 12px}
+    body main .med-accordion > summary{padding:14px 16px}
+    body main .med-accordion-content :is(.program-grid,.resource-grid,.safety-grid,.academy-grid){grid-template-columns:1fr;gap:16px}
+    body main .med-accordion-content :is(.program,.resource,.safety,.academy){padding:18px 14px}
+    body main .med-accordion-content .resource-tools{grid-template-columns:1fr}
+    body main .med-accordion-content .resource-tools input{grid-column:auto}
+    body main .med-accordion-content .program-group-head{grid-template-columns:1fr;justify-items:center;text-align:center}
+  }
+}
+</style>
 </head>
 
 <body id="top">
@@ -3019,12 +3105,16 @@ body main > .hero .disclaimer strong{font-weight:444!important}
   </div>
 </section>
 
-<section class="section" id="programs">
+<section class="med-accordion-section section" id="programs">
+  <details class="med-accordion" data-med-accordion>
+    <summary><span data-i18n-public data-i18n-domain="health">Programs, Study Halls &amp; Health-Literacy Tools</span></summary>
+    <div class="med-accordion-content">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-i18n-public data-i18n-domain="health">Verified repository programs</p>
-        <h2>Programs, study halls,<br>and health-literacy tools.</h2>
+        <p class="eyebrow" data-i18n-public data-i18n-domain="health">Medicament Hub</p>
+        <h2 data-i18n-public data-i18n-domain="health">Programs, Study Halls &amp; Health-Literacy Tools</h2>
+        <p class="med-accordion-descriptor" data-i18n-public data-i18n-domain="health">Verified repository programs</p>
       </div>
       <p>Sixteen additional active destinations are grouped by purpose so visitors can distinguish health education, student study, personal planning, and experimental learning activities.</p>
     </div>
@@ -3083,14 +3173,21 @@ body main > .hero .disclaimer strong{font-weight:444!important}
 
     <p class="program-safety-note"><strong>Important:</strong> Health and learning tools can organize information, but they cannot account for every diagnosis, medicine, allergy, disability, pregnancy, age, injury, or personal circumstance. Stop and seek qualified help whenever a decision could affect health or safety.</p>
   </div>
+
+    </div>
+  </details>
 </section>
 
-<section class="section" id="resources">
+<section class="med-accordion-section section" id="resources">
+  <details class="med-accordion" data-med-accordion>
+    <summary><span data-i18n-public data-i18n-domain="health">Trusted Public Health Library</span></summary>
+    <div class="med-accordion-content">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-i18n-public data-i18n-domain="health">Trusted public health library</p>
-        <h2 data-i18n-public data-i18n-domain="health">Begin with accountable sources.</h2>
+        <p class="eyebrow" data-i18n-public data-i18n-domain="health">Medicament Hub</p>
+        <h2 data-i18n-public data-i18n-domain="health">Trusted Public Health Library</h2>
+        <p class="med-accordion-descriptor" data-i18n-public data-i18n-domain="health">Begin with accountable sources.</p>
       </div>
       <p>This compact directory favors official public, academic, and clinical-information sources. It is intentionally curated rather than overwhelming.</p>
     </div>
@@ -3117,14 +3214,21 @@ body main > .hero .disclaimer strong{font-weight:444!important}
     <div class="resource-grid" id="resourceGrid"></div>
     <div class="empty" id="resourceEmpty">No source matched that search. Try a broader word or clear the filters.</div>
   </div>
+
+    </div>
+  </details>
 </section>
 
-<section class="section paper" id="safety" data-i18n-ignore data-i18n-no-online>
+<section class="med-accordion-section section paper" id="safety" data-i18n-ignore data-i18n-no-online>
+  <details class="med-accordion" data-med-accordion>
+    <summary><span>Safety &amp; Evidence</span></summary>
+    <div class="med-accordion-content">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Safety and evidence</p>
-        <h2>Comprehensive does not mean uncritical.</h2>
+        <p class="eyebrow">Medicament Hub</p>
+        <h2>Safety &amp; Evidence</h2>
+        <p class="med-accordion-descriptor">Comprehensive does not mean uncritical.</p>
       </div>
       <p>Traditional, complementary, clinical, and public-health knowledge can share one home while still being labeled accurately and assessed honestly.</p>
     </div>
@@ -3138,14 +3242,21 @@ body main > .hero .disclaimer strong{font-weight:444!important}
       <article class="safety"><b>06 · PRIVACY</b><h3>Keep health records private.</h3><p>Do not place personal health information, medicine lists, student records, or appointment notes in public repositories or untrusted forms.</p></article>
     </div>
   </div>
+
+    </div>
+  </details>
 </section>
 
-<section class="section dark" id="academy">
+<section class="med-accordion-section section dark" id="academy">
+  <details class="med-accordion" data-med-accordion>
+    <summary><span data-i18n-public data-i18n-domain="health">Khaemenes Academy Connection</span></summary>
+    <div class="med-accordion-content">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-i18n-public data-i18n-domain="health">Khaemenes Academy connection</p>
-        <h2 data-i18n-public data-i18n-domain="health">Health learning across a lifetime.</h2>
+        <p class="eyebrow" data-i18n-public data-i18n-domain="health">Medicament Hub</p>
+        <h2 data-i18n-public data-i18n-domain="health">Khaemenes Academy Connection</h2>
+        <p class="med-accordion-descriptor" data-i18n-public data-i18n-domain="health">Health learning across a lifetime.</p>
       </div>
       <p>Medicament connects public health resources with structured learning for students, families, educators, and adults.</p>
     </div>
@@ -3159,6 +3270,9 @@ body main > .hero .disclaimer strong{font-weight:444!important}
       <article class="academy"><small>Adult learning</small><h3>Lifelong Health Literacy</h3><p>Practical health learning, caregiving, career growth, and self-directed study.</p><a href="https://vervenveda.github.io/Khaemenes_Academy.github.io/#growth" target="_blank" rel="noopener noreferrer">Open Growth Map ↗</a></article>
     </div>
   </div>
+
+    </div>
+  </details>
 </section>
 </main>
 
@@ -3403,5 +3517,43 @@ try {
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2" defer></script>
 <script>window.VNV_TRANSLATION_OFFLINE_ONLY=true;window.VNV_TRANSLATION_CURATED_ONLY=true;</script>
 <script src="https://vervenveda.com/assets/vnv-language.js?v=20261203-universal-rc12" defer></script>
+<script id="medicament-accordion-navigation">
+(()=> {
+  const disclosures = [...document.querySelectorAll('details[data-med-accordion]')];
+  const reveal = (hash, scroll=false) => {
+    if(!hash || hash[0]!=='#') return;
+    let id;
+    try { id=decodeURIComponent(hash.slice(1)); } catch (_) { return; }
+    const target=document.getElementById(id);
+    if(!target) return;
+    const section=target.closest('.med-accordion-section');
+    const details=section?.querySelector('details[data-med-accordion]');
+    if(!details) return;
+    details.open=true;
+    if(scroll) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  };
+  document.addEventListener('click', event=>{
+    if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link=event.target.closest?.('a[href]');
+    if(!link || (link.target && link.target!=='_self')) return;
+    let url;
+    try { url=new URL(link.href,location.href); } catch (_) { return; }
+    if(url.origin===location.origin && url.pathname===location.pathname && url.search===location.search) reveal(url.hash);
+  });
+  window.addEventListener('hashchange',()=>reveal(location.hash,true));
+  reveal(location.hash,true);
+  let printState=null;
+  window.addEventListener('beforeprint',()=>{
+    if(printState) return;
+    printState=disclosures.map(details=>details.open);
+    disclosures.forEach(details=>details.open=true);
+  });
+  window.addEventListener('afterprint',()=>{
+    if(!printState) return;
+    disclosures.forEach((details,i)=>details.open=printState[i]);
+    printState=null;
+  });
+})();
+</script>
 </body>
 </html>
