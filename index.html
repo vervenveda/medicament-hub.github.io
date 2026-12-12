@@ -2579,6 +2579,45 @@ body main > .hero .disclaimer strong{font-weight:444!important}
   }
 }
 </style>
+<style id="medicament-med-fa02c-atlas">
+/* The atlas is a learning overview, not a set of clinical recommendations. */
+@media screen{
+  body main > #pathways{background:#FFFEFA!important;color:#252B2B;padding:55px 0}
+  body main > #pathways > .wrap{width:min(calc(100% - 44px),1240px);max-width:1240px}
+  body main > #pathways .section-head{max-width:1120px;margin:0 auto 33px!important;text-align:center}
+  body main > #pathways .section-head .eyebrow{color:#2E4B44!important;font:400 clamp(24px,4vw,33px)/1.3 Cinzel,Georgia,serif!important;letter-spacing:.04em;margin:0 auto 11px}
+  body main > #pathways .section-head h2{color:#252B2B!important;font:400 clamp(33px,5.5vw,66px)/1.15 Cinzel,Georgia,serif!important;margin:0 auto;text-wrap:balance}
+  body main > #pathways .atlas-descriptor{color:#252B2B;font:400 24px/1.45 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;margin:16px auto 0}
+  body main > #pathways .section-head > p{color:#252B2B!important;font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;max-width:900px;margin:18px auto 0!important}
+  body main > #pathways .path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+  body main > #pathways .path{
+    --atlas-accent:#806039;grid-column:auto;min-width:0;min-height:0;height:100%;
+    display:flex;flex-direction:column;align-items:center;padding:24px 22px;
+    border:1px solid #B48B45;border-radius:7px!important;
+    background:var(--atlas-accent);color:#FFFEFA;text-align:center;box-shadow:none;
+  }
+  body main > #pathways .path:nth-child(2){--atlas-accent:#164A62}
+  body main > #pathways .path:nth-child(3){--atlas-accent:#493656}
+  body main > #pathways .path:nth-child(4){--atlas-accent:#285541}
+  body main > #pathways .path:nth-child(5){--atlas-accent:#792F3D}
+  body main > #pathways .path:nth-child(6){--atlas-accent:#28566B}
+  body main > #pathways .path:nth-child(7){--atlas-accent:#70405A}
+  body main > #pathways .path:nth-child(8){--atlas-accent:#34535E}
+  body main > #pathways .path .path-badge{
+    width:55px;height:55px;display:grid;place-items:center;margin:0 auto;
+    background:#2E4B44!important;color:#FFFEFA!important;border:1px solid #D9C9AC;
+    border-radius:7px!important;font:400 24px/1 Cinzel,Georgia,serif!important;
+  }
+  body main > #pathways .path h3{color:#FFFEFA!important;font:400 24px/1.35 Cinzel,Georgia,serif!important;margin:16px auto 12px;min-height:0;display:block;text-wrap:balance}
+  body main > #pathways .path p{color:#FFFEFA!important;font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;margin:0 auto;max-width:36rem;flex:1 1 auto}
+  body main > #pathways .path :is(a,button){background:#2E4B44!important;color:#FFFEFA!important;border:1px solid #D9C9AC;border-radius:7px!important;font-size:16px!important}
+  @media(max-width:680px){
+    body main > #pathways > .wrap{width:calc(100% - 24px)}
+    body main > #pathways .path-grid{grid-template-columns:1fr;gap:16px}
+    body main > #pathways .path{padding:18px 14px}
+  }
+}
+</style>
 </head>
 
 <body id="top">
@@ -2868,8 +2907,9 @@ body main > .hero .disclaimer strong{font-weight:444!important}
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-i18n-public data-i18n-domain="health">The whole-person atlas</p>
-        <h2 data-i18n-public data-i18n-domain="health">Eight paths, held in one circle.</h2>
+        <p class="eyebrow" data-i18n-public data-i18n-domain="health">Medicament Hub</p>
+        <h2 data-i18n-public data-i18n-domain="health">The Whole-Person Atlas</h2>
+        <p class="atlas-descriptor" data-i18n-public data-i18n-domain="health">Eight paths, held in one circle.</p>
       </div>
       <p>The page follows the poster’s structure without rebuilding or distorting its artwork. Every path is presented as a field of learning, with evidence, safety, culture, and individual context kept visible.</p>
     </div>
