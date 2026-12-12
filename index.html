@@ -2499,6 +2499,86 @@ body main > .hero .disclaimer strong{font-weight:444!important}
   }
 }
 </style>
+<style id="medicament-med-fa02b-assistance">
+/* Homepage readability floor for authored content; shared chrome reviewed separately. */
+@media screen{
+  body main :is(p,small,span,li,a,label,input,select,button,b,strong,summary,dt,dd),
+  body footer :is(p,small,span,li,a,b,strong),
+  body > .emergency :is(span,a,strong),
+  body > .med-breadcrumbs a{
+    font-size: max(16px, 1em);
+  }
+  /* Override legacy sub-16px declarations without flattening larger heading sizes. */
+  body main :is(.eyebrow,.section-head > p,.path p,.card p,.card a,.resource p,.resource a,.resource small,.resource-tools button,.resource-tools input,.resource-tools select,.safety p,.safety b,.academy p,.academy a,.academy small,.program p,.program a,.program-status,.program-group-head p,.program-safety-note,.help-note,.help-card small,.help-card p,.help-links a),
+  body footer :is(p,small,a,.footer-bottom){font-size:16px!important}
+  body main :is(.help-icon,.help-links a,.program-status,.path-badge,.help-card){border-radius:7px!important}
+  body main > #help{
+    background:#252B2B!important;color:#FFFEFA;padding:55px 0;
+  }
+  body main > #help > .wrap{width:min(calc(100% - 44px),1240px);max-width:1240px}
+  body main > #help .section-head{max-width:1120px;margin:0 auto 33px!important;text-align:center}
+  body main > #help .section-head .eyebrow{
+    color:#FFFEFA!important;font:400 clamp(24px,4vw,33px)/1.3 Cinzel,Georgia,serif!important;
+    letter-spacing:.04em;margin:0 auto 11px;
+  }
+  body main > #help .section-head h2{
+    color:#FFFEFA!important;font:400 clamp(33px,5.5vw,66px)/1.15 Cinzel,Georgia,serif!important;
+    margin:0 auto;text-wrap:balance;
+  }
+  body main > #help .help-descriptor{
+    color:#FFFEFA;font:400 24px/1.45 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    margin:16px auto 0;max-width:900px;
+  }
+  body main > #help .section-head > p{
+    color:#FFFEFA!important;font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    max-width:900px;margin:18px auto 0!important;
+  }
+  body main > #help .help-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+  body main > #help .help-card{
+    --card-accent:#2E4B44;grid-column:span 2;min-width:0;height:100%;min-height:0;
+    padding:24px 22px;border:1px solid #B48B45;border-top:3px solid #2E4B44;
+    background:#FFFEFA;color:#252B2B;box-shadow:none;text-align:center;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  body main > #help .help-card.civic{grid-column:2/span 2}
+  body main > #help .help-icon{
+    width:55px;height:55px;background:#2E4B44;color:#FFFEFA;border:1px solid #B48B45;
+    font:400 24px/1 Cinzel,Georgia,serif!important;border-radius:7px!important;
+  }
+  body main > #help .help-card small{
+    color:#2E4B44;font:400 24px/1.35 Cinzel,Georgia,serif!important;
+    text-transform:none;letter-spacing:0;margin:16px auto 11px;
+  }
+  body main > #help .help-card h3{
+    color:#252B2B;font:400 24px/1.35 Cinzel,Georgia,serif!important;
+    min-height:0;margin:0 auto 12px;display:block;
+  }
+  body main > #help .help-card p{
+    color:#252B2B;font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    margin:0 auto 16px;flex:1 1 auto;
+  }
+  body main > #help .help-links{gap:11px;padding-top:18px;margin-top:auto}
+  body main > #help .help-links a{
+    flex:1 1 190px;min-height:48px;padding:11px 12px;border:1px solid #2E4B44;
+    background:#FFFEFA;color:#252B2B;font:400 16px/1.4 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    white-space:normal;overflow-wrap:anywhere;text-decoration:none;border-radius:7px!important;
+  }
+  body main > #help .help-links a.primary,
+  body main > #help .help-links a:hover,
+  body main > #help .help-links a:focus-visible{background:#2E4B44;color:#FFFEFA}
+  body main > #help .help-note{
+    background:#FFFEFA;color:#252B2B;border:1px solid #B48B45;border-radius:7px;
+    font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    padding:18px;margin:24px auto 0;max-width:100%;
+  }
+  body main > #help .help-note strong{font-weight:444!important}
+  @media(max-width:760px){
+    body main > #help > .wrap{width:calc(100% - 24px)}
+    body main > #help .help-grid{grid-template-columns:1fr;gap:16px}
+    body main > #help .help-card,body main > #help .help-card.civic{grid-column:1/-1;padding:18px 14px}
+  }
+}
+</style>
 </head>
 
 <body id="top">
@@ -2707,8 +2787,9 @@ body main > .hero .disclaimer strong{font-weight:444!important}
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Coverage, seniors, documents, and public service</p>
-        <h2>Find practical help without losing your place.</h2>
+        <p class="eyebrow">Medicament Hub</p>
+        <h2>Coverage, Seniors, Documents &amp; Public Service</h2>
+        <p class="help-descriptor">Find practical help without losing your place.</p>
       </div>
       <p>These prominent gateways connect visitors to official insurance and aging services, private writing tools for health correspondence, and the Verve N Veda civic headquarters.</p>
     </div>
