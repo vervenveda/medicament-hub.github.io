@@ -2749,9 +2749,56 @@ body main > .hero .disclaimer strong{font-weight:444!important}
   }
 }
 </style>
+<style id="medicament-med-fa02i-footer-docks">
+@media screen{
+  body > footer.footer{background:#252B2B!important;color:#FFFEFA;border-top:1px solid #B48B45;padding:33px 0 132px;text-align:center}
+  body > footer.footer > .footer-grid{
+    width:min(calc(100% - 44px),1240px);max-width:1240px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start
+  }
+  body > footer.footer .footer-grid > div:first-child{grid-column:1/-1;max-width:850px;justify-self:center}
+  body > footer.footer h3{font:400 24px/1.35 Cinzel,Georgia,serif!important;color:#FFFEFA!important;margin:0 auto 12px}
+  body > footer.footer .footer-grid > div:first-child h3{font-size:33px!important}
+  body > footer.footer p,body > footer.footer .footer-bottom,body > footer.footer .footer-bottom span{
+    font:400 16px/1.65 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;color:#FFFEFA!important
+  }
+  body > footer.footer .footer-links{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:12px auto 0}
+  body > footer.footer .footer-links a{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    padding:8px 12px;border:1px solid #B48B45;border-radius:7px;
+    background:#2E4B44;color:#FFFEFA!important;
+    font:400 16px/1.4 "Brandon Grotesque",Nunito,system-ui,sans-serif!important;
+    white-space:normal;overflow-wrap:anywhere;text-decoration:none
+  }
+  body > footer.footer .footer-links a:is(:hover,:focus-visible){background:#FFFEFA;color:#252B2B!important}
+  body > footer.footer .footer-bottom{
+    width:min(calc(100% - 44px),1240px);max-width:1240px;margin:24px auto 0;
+    border-top:1px solid #B48B45;display:flex;flex-direction:column;align-items:center;gap:9px
+  }
+  html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid .vct-tool{
+    background:#252B2B!important;color:#FFFEFA!important;border-color:#B48B45!important
+  }
+  html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid .vct-tool strong{color:#FFFEFA!important;font-size:16px!important}
+  html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-pop :is(p,li,a){font-size:16px!important;line-height:1.5}
+  html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-pop h2{font-size:24px!important}
+  /* Local narrow-screen coordination; neither canonical engine is replaced. */
+  @media(max-width:519px){
+    html:root body #vnvClassToolsToolbar,html:root body #vnvEcosystemUtilityDock{width:min(240px,calc(100vw - 104px))!important}
+    html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid,
+    html:root body #vnvEcosystemUtilityDock{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid .vct-tool strong,
+    html:root body #vnvEcosystemUtilityDock > :is(a,button){white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important}
+  }
+  @media(max-width:680px){
+    body > footer.footer > .footer-grid{grid-template-columns:1fr;width:calc(100% - 24px)}
+    body > footer.footer .footer-grid > div:first-child{grid-column:auto}
+    body > footer.footer{padding-bottom:180px}
+  }
+}
+</style>
 </head>
 
-<body id="top">
+<body id="top" data-vnv-core-toolbar-pilot="v1">
 <div class="vnv-global-strip" data-vnv-global-strip>
   <a class="vnv-global-brand" href="https://vervenveda.com/" aria-label="Verve N Veda home">
     <span class="vnv-global-mark">VNV</span>
@@ -3511,6 +3558,32 @@ try {
   }
 } catch(error) { console.warn("Shared header unavailable; local navigation retained."); }
 </script>
+<script id="medicament-class-tools-config">
+window.KhaemenesClassToolsConfigV1=Object.freeze({
+  id:"medicament-home",
+  match:()=>/^\/medicament-hub\.github\.io\/(?:index\.html)?$/i.test(location.pathname),
+  toggleLabel:"Tools",
+  ariaLabel:"Medicament Hub learning tools",
+  tools:[
+    {type:"link",label:"Health Paths",shortLabel:"Paths",sub:"Whole-person atlas",href:"#pathways"},
+    {type:"link",label:"Medical Halls",shortLabel:"Halls",sub:"Foundational learning halls",href:"#halls"},
+    {type:"link",label:"Programs",shortLabel:"Study",sub:"Educational programs and tools",href:"#programs"},
+    {type:"link",label:"Trusted Sources",shortLabel:"Sources",sub:"Public health library",href:"#resources"},
+    {type:"link",label:"Safety & Evidence",shortLabel:"Safety",sub:"Evaluate health information",href:"#safety"},
+    {type:"help",label:"Instructions",sub:"How to use Medicament Hub"}
+  ],
+  help:{
+    title:"Medicament Hub Tools",
+    paragraphs:[
+      "These shortcuts open public educational sections on this page. Programs and Sources open their corresponding expandable sections.",
+      "Medicament Hub is educational. It does not diagnose, prescribe or replace emergency care or individualized professional advice.",
+      "Do not enter personal health information into public search tools. These shortcuts do not create or modify health records."
+    ]
+  }
+});
+</script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.3"></script>
+<script src="https://vervenveda.com/assets/vnv-core-toolbar-pilot.js"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 <script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
 <script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
