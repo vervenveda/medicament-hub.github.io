@@ -1,0 +1,26 @@
+name: PE42 Functional Shell Hardening
+
+on:
+  pull_request:
+    paths:
+      - 'academy/high-school-health/High_School_Physical_Education_42week_index.html'
+      - 'tests/pe42-functional.audit.mjs'
+      - '.github/workflows/pe42-functional-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pe42:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Functional, security, and shell regression
+        run: node tests/pe42-functional.audit.mjs
