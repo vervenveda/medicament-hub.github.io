@@ -469,7 +469,6 @@
           <button class="btn" id="printBtn">🖨️ Print</button>
           <button class="btn" id="exportBtn">⬇️ Export</button>
           <button class="btn" id="importBtn">⬆️ Import</button>
-          <button class="btn" id="adminBtn">🔒 Admin</button>
         </div>
       </div>
     </div>
@@ -545,10 +544,6 @@
 const STORAGE_KEY = "kha_hs_pe42_progress_v2";
 const PROFILE_KEY = "kha_hs_pe42_profile_v2";
 const SEED_KEY    = "kha_hs_pe42_seed_v2";
-const ADMIN_KEY   = "kha_hs_pe42_admin_v2";
-
-/* Admin passcode: only you know it (not shown anywhere in UI) */
-const ADMIN_PASSCODE = "3112";
 
 /* Standards labels (compact) */
 const SHAPE_STANDARDS = [
@@ -1592,7 +1587,7 @@ function saveProgress(p){
 function weekKey(n){ return String(n); }
 function isWeekDone(p, n){
   const w = p.weeks[weekKey(n)];
-  return !!(w && w.submittedAt);
+  return !!(w && w.submittedAt && Number(w.scorePct) >= 80);
 }
 function completedCount(p){
   let c=0;
@@ -1601,9 +1596,6 @@ function completedCount(p){
 }
 function starCount(p){ return completedCount(p); }
 
-/* ---------- Admin ---------- */
-function isAdmin(){ return localStorage.getItem(ADMIN_KEY)==="1"; }
-function setAdmin(v){ localStorage.setItem(ADMIN_KEY, v ? "1":"0"); }
 
 /* ---------- Unit unlocking ---------- */
 function unitWeeks(unitIndex){
@@ -1727,7 +1719,6 @@ let state = {
   userSeed: getUserSeed(),
   profile: loadProfile(),
   progress: loadProgress(),
-  admin: isAdmin(),
   activeView: "home", // home | week | final | cert
   activeWeek: 1
 };
@@ -1968,7 +1959,6 @@ function renderWeek(weekNum){
             <label class="choice"><input type="radio" name="q${idx}" value="true" ${v==="true"?"checked":""}/> <span>True</span></label>
             <label class="choice"><input type="radio" name="q${idx}" value="false" ${v==="false"?"checked":""}/> <span>False</span></label>
           </div>
-          ${state.admin ? `<div class="muted" style="font-size:18px; margin-top:8px"><strong>Admin:</strong> ${q.answer ? "True":"False"} • ${escapeHtml(q.rationale||"")}</div>` : ``}
         </div>
       `;
     }
@@ -1987,7 +1977,6 @@ function renderWeek(weekNum){
               </label>
             `).join("")}
           </div>
-          ${state.admin ? `<div class="muted" style="font-size:18px; margin-top:8px"><strong>Admin:</strong> ${escapeHtml(q.choices[q.answerIndex])} • ${escapeHtml(q.rationale||"")}</div>` : ``}
         </div>
       `;
     }
@@ -2001,7 +1990,6 @@ function renderWeek(weekNum){
         <div style="margin-top:10px">
           <textarea id="essay_${idx}" placeholder="Write your answer here...">${escapeHtml(v)}</textarea>
         </div>
-        ${state.admin ? `<div class="muted" style="font-size:18px; margin-top:8px"><strong>Admin guidance:</strong> ${escapeHtml(q.suggested||"")}</div>` : ``}
       </div>
     `;
   }).join("");
@@ -2042,22 +2030,24 @@ function renderWeek(weekNum){
   document.getElementById("submitWeekBtn").onclick = () => {
     const answers = collectAnswers();
     const g = gradeHomework(questions, answers);
+    const passed = g.pct >= 80;
     state.progress.weeks[weekKey(weekNum)] = {
       answers,
       scorePct: g.pct,
       scoreCorrect: g.correct,
       scoreTotal: g.total,
-      submittedAt: new Date().toISOString()
+      submittedAt: new Date().toISOString(),
+      passed
     };
     saveProgress(state.progress);
     updateHeaderUI();
     buildNav();
-    toast("Week submitted. Star earned!");
+    toast(passed ? "Week passed. Star earned!" : "Week saved. Review and retry for 80%.");
     showResult(`
-      <div class="callout">
-        <div style="font-weight:800">Submitted ✅</div>
+      <div class="${passed ? "callout" : "warnBox"}">
+        <div style="font-weight:800">${passed ? "PASS ✓ Week completed" : "Not yet — 80% required"}</div>
         <div class="muted" style="font-size:20px; margin-top:6px">Auto-graded score (TF/MC): <strong>${g.correct}/${g.total}</strong> → <strong>${g.pct}%</strong></div>
-        <div class="muted" style="font-size:18px; margin-top:6px">Essay saved for reflection.</div>
+        <div class="muted" style="font-size:18px; margin-top:6px">Essay saved for reflection. Retakes remain available.</div>
       </div>
     `);
   };
@@ -2132,7 +2122,6 @@ function openFinal(){
             <label class="choice"><input type="radio" name="f${idx}" value="true" ${v==="true"?"checked":""}/> <span>True</span></label>
             <label class="choice"><input type="radio" name="f${idx}" value="false" ${v==="false"?"checked":""}/> <span>False</span></label>
           </div>
-          ${state.admin ? `<div class="muted" style="font-size:18px; margin-top:8px"><strong>Admin:</strong> ${q.answer ? "True":"False"} • ${escapeHtml(q.rationale||"")}</div>` : ``}
         </div>
       `;
     }
@@ -2151,7 +2140,6 @@ function openFinal(){
               </label>
             `).join("")}
           </div>
-          ${state.admin ? `<div class="muted" style="font-size:18px; margin-top:8px"><strong>Admin:</strong> ${escapeHtml(q.choices[q.answerIndex])} • ${escapeHtml(q.rationale||"")}</div>` : ``}
         </div>
       `;
     }
@@ -2164,7 +2152,6 @@ function openFinal(){
         <div style="margin-top:10px">
           <textarea id="fessay_${idx}" placeholder="Write your answer here...">${escapeHtml(v)}</textarea>
         </div>
-        ${state.admin ? `<div class="muted" style="font-size:18px; margin-top:8px"><strong>Admin guidance:</strong> ${escapeHtml(q.suggested||"")}</div>` : ``}
       </div>
     `;
   }).join("");
@@ -2201,23 +2188,29 @@ function openFinal(){
   };
 
   document.getElementById("submitFinalBtn").onclick = () => {
+    if(completedCount(state.progress) !== 42){
+      toast("Complete and pass all 42 weeks before submitting the final.", "Locked");
+      return;
+    }
     const answers = collectFinalAnswers();
     const g = gradeFinal(exam, answers);
+    const passed = g.pct >= 80;
     state.progress.final = {
       answers,
       scorePct: g.pct,
       scoreCorrect: g.correct,
       scoreTotal: g.total,
-      submittedAt: new Date().toISOString()
+      submittedAt: new Date().toISOString(),
+      passed
     };
     saveProgress(state.progress);
 
-    toast("Final submitted.");
+    toast(passed ? "Final passed." : "Final saved. Review and retry for 80%.");
     showFinal(`
-      <div class="callout">
-        <div style="font-weight:800">Final Submitted ✅</div>
+      <div class="${passed ? "callout" : "warnBox"}">
+        <div style="font-weight:800">${passed ? "PASS ✓ Final completed" : "Not yet — 80% required"}</div>
         <div class="muted" style="font-size:20px; margin-top:6px">Auto-graded score (TF/MC): <strong>${g.correct}/${g.total}</strong> → <strong>${g.pct}%</strong></div>
-        <div class="muted" style="font-size:18px; margin-top:6px">Essay saved for reflection.</div>
+        <div class="muted" style="font-size:18px; margin-top:6px">Essay saved for reflection. Retakes remain available.</div>
       </div>
     `);
   };
@@ -2241,8 +2234,9 @@ function openCertificate(){
   const allDone = completedCount(state.progress) === 42;
   const finalDone = !!(state.progress.final && state.progress.final.submittedAt);
   const finalPct = (state.progress.final && typeof state.progress.final.scorePct === "number") ? state.progress.final.scorePct : 0;
+  const finalPassed = finalDone && finalPct >= 80;
 
-  const eligible = allDone && finalDone;
+  const eligible = allDone && finalPassed;
   const name = state.profile.name || "Student";
   const today = new Date().toLocaleDateString();
 
@@ -2252,8 +2246,8 @@ function openCertificate(){
     <div class="${eligible ? "callout":"warnBox"}">
       <div style="font-weight:800; font-size:24px">${eligible ? "Certificate Ready" : "Certificate Locked"}</div>
       <div class="muted" style="font-size:20px; margin-top:6px">
-        Requirements: <strong>42/42 weeks complete</strong> + <strong>Final submitted</strong>.
-        <br/>Status: Weeks ${allDone ? "✅" : "❌"} • Final ${finalDone ? "✅" : "❌"} • Final Score: <strong>${finalPct}%</strong>
+        Requirements: <strong>42/42 weeks passed</strong> + <strong>Final score ≥80%</strong>.
+        <br/>Status: Weeks ${allDone ? "✅" : "❌"} • Final ${finalPassed ? "✅" : "❌"} • Final Score: <strong>${finalPct}%</strong>
       </div>
     </div>
 
@@ -2288,7 +2282,7 @@ function openCertificate(){
   `;
 
   if(!eligible){
-    toast("Finish all weeks and submit the final to unlock the certificate.", "Locked");
+    toast("Pass all 42 weeks and earn at least 80% on the final to unlock the certificate.", "Locked");
   }
 }
 
@@ -2389,41 +2383,6 @@ function openProfile(){
   };
 }
 
-function toggleAdmin(){
-  if(state.admin){
-    state.admin = false;
-    setAdmin(false);
-    toast("Admin mode locked.");
-    rerender();
-    return;
-  }
-  openModal("Admin", `
-    <div class="muted" style="font-size:20px">Enter your admin code.</div>
-    <div class="divider"></div>
-    <div class="row" style="justify-content:center">
-      <div style="width:min(520px, 96%)">
-        <input id="adminCode" type="password" placeholder="••••" style="width:100%"/>
-        <div class="row" style="justify-content:center; margin-top:12px">
-          <button class="btn primary" id="adminUnlockBtn">🔓 Unlock</button>
-        </div>
-      </div>
-    </div>
-  `);
-
-  document.getElementById("adminUnlockBtn").onclick = () => {
-    const code = (document.getElementById("adminCode").value || "").trim();
-    if(code === ADMIN_PASSCODE){
-      state.admin = true;
-      setAdmin(true);
-      closeModal();
-      toast("Admin mode unlocked.");
-      rerender();
-    }else{
-      toast("Incorrect code.", "Admin");
-    }
-  };
-}
-
 /* ---------- Navigation ---------- */
 function openWeek(n){ renderWeek(clamp(n,1,42)); }
 function rerender(){
@@ -2466,7 +2425,6 @@ document.getElementById("printBtn").onclick = () => window.print();
 document.getElementById("exportBtn").onclick = () => exportData();
 document.getElementById("importBtn").onclick = () => importData();
 document.getElementById("profileBtn").onclick = () => openProfile();
-document.getElementById("adminBtn").onclick = () => toggleAdmin();
 
 /* Make key functions global (helps in some embed contexts) */
 window.openWeek = openWeek;
