@@ -1542,13 +1542,56 @@ function toast(msg, title="Notice"){
 }
 
 /* ---------- Profile / Seed ---------- */
-function getUserSeed(){
-  let s = localStorage.getItem(SEED_KEY);
-  if(!s){
-    s = String(Math.floor(Math.random()*1e9));
-    localStorage.setItem(SEED_KEY, s);
+let storageAvailable = true;
+
+function setStorageStatus(message,warn=false){
+  const el = document.getElementById("storageStatus");
+  if(!el) return;
+  el.textContent = message;
+  el.style.color = warn ? "#7f3844" : "";
+}
+
+function testStorage(){
+  try{
+    const key = STORAGE_KEY + ":__storage_test__";
+    localStorage.setItem(key,"1");
+    if(localStorage.getItem(key)!=="1") throw new Error("readback");
+    localStorage.removeItem(key);
+    storageAvailable = true;
+    setStorageStatus("Local course saving is available and verified.");
+    return true;
+  }catch(e){
+    storageAvailable = false;
+    setStorageStatus("Local course saving is unavailable. Export a backup before leaving this page.",true);
+    return false;
   }
-  return parseInt(s,10) || 123456789;
+}
+
+function verifiedSet(key,value){
+  if(!storageAvailable) return false;
+  try{
+    const encoded = typeof value === "string" ? value : JSON.stringify(value);
+    localStorage.setItem(key,encoded);
+    if(localStorage.getItem(key)!==encoded) throw new Error("write verification failed");
+    return true;
+  }catch(e){
+    storageAvailable = false;
+    setStorageStatus("Saving failed. Export a backup before leaving this page.",true);
+    return false;
+  }
+}
+
+function getUserSeed(){
+  try{
+    let s = localStorage.getItem(SEED_KEY);
+    if(!s){
+      s = String(Math.floor(Math.random()*1e9));
+      verifiedSet(SEED_KEY,s);
+    }
+    return parseInt(s,10) || 123456789;
+  }catch(e){
+    return 123456789;
+  }
 }
 
 function loadProfile(){
@@ -1562,7 +1605,7 @@ function loadProfile(){
   }
 }
 function saveProfile(p){
-  localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+  return verifiedSet(PROFILE_KEY,p);
 }
 
 /* ---------- Progress ---------- */
@@ -1580,7 +1623,7 @@ function loadProgress(){
   }
 }
 function saveProgress(p){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+  return verifiedSet(STORAGE_KEY,p);
 }
 function weekKey(n){ return String(n); }
 function isWeekDone(p, n){
@@ -2287,6 +2330,7 @@ function openCertificate(){
 /* ---------- Export / Import ---------- */
 function exportData(){
   const payload = {
+    schema: "khaemenes-pe42-backup-v1",
     exportedAt: new Date().toISOString(),
     userSeed: state.userSeed,
     profile: state.profile,
@@ -2313,21 +2357,58 @@ function importData(){
     const text = await file.text();
     try{
       const obj = JSON.parse(text);
-      if(obj && obj.progress){
-        state.progress = obj.progress;
-        saveProgress(state.progress);
+      if(!obj || typeof obj!=="object" || Array.isArray(obj)) throw new Error("invalid backup");
+      if(obj.schema && obj.schema!=="khaemenes-pe42-backup-v1") throw new Error("unsupported backup");
+      if(!obj.progress || typeof obj.progress!=="object" || Array.isArray(obj.progress)) throw new Error("missing progress");
+      if(!obj.progress.weeks || typeof obj.progress.weeks!=="object" || Array.isArray(obj.progress.weeks)) obj.progress.weeks = {};
+      if(!obj.progress.final || typeof obj.progress.final!=="object" || Array.isArray(obj.progress.final)) obj.progress.final = {};
+      if(!obj.progress.certificate || typeof obj.progress.certificate!=="object" || Array.isArray(obj.progress.certificate)) obj.progress.certificate = {};
+
+      const cleanedWeeks = {};
+      for(const [key,value] of Object.entries(obj.progress.weeks)){
+        const weekNum = Number(key);
+        if(!(weekNum>=1 && weekNum<=42) || !value || typeof value!=="object" || Array.isArray(value)) continue;
+        cleanedWeeks[String(weekNum)] = {
+          answers: Array.isArray(value.answers) ? value.answers.slice(0,20) : [],
+          scorePct: Math.max(0,Math.min(100,Number(value.scorePct)||0)),
+          scoreCorrect: Math.max(0,Number(value.scoreCorrect)||0),
+          scoreTotal: Math.max(0,Number(value.scoreTotal)||0),
+          submittedAt: value.submittedAt ? String(value.submittedAt).slice(0,80) : null,
+          passed: Number(value.scorePct)>=80
+        };
       }
-      if(obj && obj.profile){
-        state.profile = {name: obj.profile.name||"", cohort: obj.profile.cohort||""};
-        saveProfile(state.profile);
+
+      state.progress = {
+        weeks: cleanedWeeks,
+        final: obj.progress.final && typeof obj.progress.final==="object" ? {
+          answers: Array.isArray(obj.progress.final.answers) ? obj.progress.final.answers.slice(0,60) : [],
+          scorePct: Math.max(0,Math.min(100,Number(obj.progress.final.scorePct)||0)),
+          scoreCorrect: Math.max(0,Number(obj.progress.final.scoreCorrect)||0),
+          scoreTotal: Math.max(0,Number(obj.progress.final.scoreTotal)||0),
+          submittedAt: obj.progress.final.submittedAt ? String(obj.progress.final.submittedAt).slice(0,80) : null,
+          passed: Number(obj.progress.final.scorePct)>=80
+        } : {},
+        certificate: {}
+      };
+      if(!saveProgress(state.progress)) throw new Error("progress write failed");
+
+      if(obj.profile && typeof obj.profile==="object"){
+        state.profile = {
+          name: String(obj.profile.name||"").slice(0,120),
+          cohort: String(obj.profile.cohort||"").slice(0,120)
+        };
+        if(!saveProfile(state.profile)) throw new Error("profile write failed");
       }
-      if(obj && obj.userSeed){
+
+      if(obj.userSeed){
         state.userSeed = parseInt(obj.userSeed,10) || state.userSeed;
-        localStorage.setItem(SEED_KEY, String(state.userSeed));
+        if(!verifiedSet(SEED_KEY,String(state.userSeed))) throw new Error("seed write failed");
       }
+
       updateHeaderUI();
       buildNav();
       renderHome();
+      setStorageStatus("Backup imported and verified.");
       toast("Import successful.");
     }catch(e){
       alert("Could not import: invalid JSON file.");
@@ -2432,6 +2513,7 @@ window.openCertificate = openCertificate;
 
 /* ---------- Initialize ---------- */
 (function init(){
+  testStorage();
   updateHeaderUI();
   buildNav();
   renderHome();
