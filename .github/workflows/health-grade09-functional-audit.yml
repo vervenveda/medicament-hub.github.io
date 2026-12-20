@@ -1,0 +1,26 @@
+name: Health Grade 09 Functional Blueprint
+
+on:
+  pull_request:
+    paths:
+      - 'academy/high-school-health/courses/health-wellness/grade-09/index.html'
+      - 'tests/health-grade09-functional.audit.mjs'
+      - '.github/workflows/health-grade09-functional-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  grade09:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Grade 9 mastery, recovery, and shell
+        run: node tests/health-grade09-functional.audit.mjs
