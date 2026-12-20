@@ -1,0 +1,26 @@
+name: Health Academy Front Door
+
+on:
+  pull_request:
+    paths:
+      - 'academy/high-school-health/index.html'
+      - 'tests/health-academy-front-door.audit.mjs'
+      - '.github/workflows/health-academy-front-door-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  front-door:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Health Academy topology and shell
+        run: node tests/health-academy-front-door.audit.mjs
